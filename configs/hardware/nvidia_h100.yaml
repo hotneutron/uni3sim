@@ -1,0 +1,48 @@
+# NVIDIA H100 SXM 80GB HBM3 profile derived from H200.
+# User request: adapt the nvidia_h200 to create nvidia_h100 profile.
+# Source: https://www.nvidia.com/en-us/data-center/h100/
+# Public H100 SXM: 80GB HBM3, 3.35 TB/s, NVLink4 900GB/s bidirectional,
+# PCIe Gen5 128GB/s bidirectional. Capacity uses nominal 80 GiB, consistently
+# with the parent profile; the local driver reports 81559 MiB usable memory.
+# Local H100 driver/NVML: 132 SMs, 50 MiB L2, 1980 MHz max SM clock,
+# 2619 MHz max memory clock, PCIe Gen5 x16; free-running clocks are unchanged.
+# Resource capacities and residency are H100. The hash-pinned H200 measured
+# services and LTS clock remain explicitly labeled compatibility evidence.
+# ## Revision History
+# 2026-11-27T00:57:00-08:00: Created physical H100 overrides and explicit H200 service provenance.
+hardware_id: nvidia_h100
+derived_from:
+  profile: nvidia_h200.yaml
+  hardware_id: nvidia_h200
+  sha256: 1133e4596931110db6f4d275547ab505b79849dbbbb4bf63d67e5ad486a28830
+  support_level: compatibility
+  limitations:
+  - Measured mechanism services and non-SM clock evidence are inherited H200/Hopper proxies, not H100
+    measurements.
+  - HBM3 throughput uses the H100 public peak, not a measured sustained H100 read or write service.
+  - H200 memory-pattern and launch services require H100 validation; source launch adapters remain independently
+    gated.
+  - Cluster and multicast timing remain unsupported by the inherited profile.
+overrides:
+  clock_domains:
+    sm: 1980000000
+    dram: 2619000000
+  resources:
+    l2_cache:
+      size_bytes: 52428800
+    dram:
+      size_bytes: 85899345920
+      throughput_per_clk: 1279.1141657121038
+  scheduling:
+    num_compute_units: 132
+    max_warps_per_unit: 64
+    max_blocks_per_unit: 32
+    max_regs_per_unit: 65536
+    max_smem_per_unit_bytes: 233472
+    max_smem_per_block_bytes: 232448
+    max_threads_per_unit: 2048
+  memory_subsystem:
+    dram_read_capacity_per_clk: 1279.1141657121038
+    dram_write_capacity_per_clk: 1279.1141657121038
+  interconnect:
+    pcie_bw_GB_s: 64

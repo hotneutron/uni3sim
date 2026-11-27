@@ -7487,6 +7487,13 @@ class PerformanceFormula:
             raise TypeError(
                 "predict_kernel requires PredictionInput, got "
                 f"{type(inp).__name__}")
+        if getattr(self.hw, "profile_support_level", None) == "compatibility":
+            from dataclasses import replace
+            limitations = tuple(dict.fromkeys(
+                (*inp.limitations, *self.hw.profile_limitations)))
+            inp = replace(inp,
+                support_level="compatibility" if inp.support_level == "complete" else inp.support_level,
+                limitations=limitations)
         demand_per_resource = inp.demand_per_resource
 
         positive_compute_roles = {

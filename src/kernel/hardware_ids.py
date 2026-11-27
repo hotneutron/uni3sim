@@ -6,6 +6,7 @@ from typing import Dict
 CANONICAL_HARDWARE_IDS = frozenset({
     "nvidia_a800",
     "nvidia_h200",
+    "nvidia_h100",
     "hygon_bw1100",
     "nvidia_rtx_pro_5500",
     "intel_agmf039r47",
@@ -23,6 +24,8 @@ EVALUATED_HARDWARE_IDS = ("nvidia_a800", "metax_c500", "ascend_910b")
 
 
 LEGACY_HARDWARE_ID_ALIASES: Dict[str, str] = {
+    "h100": "nvidia_h100",
+    "h100-sxm-80gb": "nvidia_h100",
     "a800": "nvidia_a800",
     "a800-sxm4-80gb": "nvidia_a800",
     "c500": "metax_c500",

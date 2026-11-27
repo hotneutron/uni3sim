@@ -584,6 +584,10 @@ These are conceptual mappings, not claims of implemented evidence for every node
 
 A800, C500, 910B, and H200 may have different evidence maturity and support levels under the same interface. Hardware capabilities/evidence express those differences; public formulas must not fork into unrelated hardware-ID-specific predictors.
 
+### H100 profile adaptation
+
+The registered `nvidia_h100` profile adapts the hash-pinned H200 component/service model with H100 SXM memory, clock and residency limits. It carries `compatibility` maturity because mechanism measurements remain sourced from H200. Hardware-profile admission does not enable H200-only source launch contracts. See [the H100 profile and validation notes](261127-0057-h100-profile-adaptation.md).
+
 ## 10. Parameters and evidence
 
 Allowed sources are architectural/specification facts; compiler/operator source and static lowering; independent mechanism microbenchmarks; and non-duration observations of launch or resource behavior. Their maturity must be explicit:
@@ -677,3 +681,7 @@ Each missing mechanism must remain visible. No stage may replace missing semanti
 New operators must connect operator semantics, discrete launch, demand, and unified results, validating conservation, launch completeness, diagnostics, and duration. Serving consumes this same chain rather than maintaining separate formulas.
 
 New hardware contributes evidenced capabilities, mechanism parameters, and an interface-compatible launch selector. Missing support remains explicit. New Schedulers/frameworks determine requests and logical operators; they cannot select empirical Kernel durations. Extensions broaden the shared physical model's semantic/evidence coverage rather than accumulating incompatible per-scenario predictors.
+
+## Revision History
+
+- 2026-11-27T01:07:28-08:00: Documented the H100 derived compatibility profile and its distinct physical limits, inherited service provenance and source-launch boundary.

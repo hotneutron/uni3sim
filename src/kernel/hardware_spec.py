@@ -11370,6 +11370,10 @@ class HWSpec:
         else:
             with open(yaml_path) as f:
                 cfg = yaml.safe_load(f)
+        if isinstance(cfg, dict) and "derived_from" in cfg:
+            from src.kernel.hardware_profile_adaptation import initialize_h100_adaptation
+            initialize_h100_adaptation(self, cfg, HWSpec)
+            return
         _validate_top_level_config(cfg)
         # Keep the validated source mapping available to launch-contract
         # consumers in this interpreter.  It prevents a second YAML parse of
